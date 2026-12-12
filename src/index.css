@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/*
+ * AeroTherm design system — light sky and aircraft palette.
+ * Deep navy #0B1F3A (headings, footer, hero band)
+ * Sky blue #3E9BE0 (primary, links, buttons)
+ * Light blue #CFE6F7 and pale sky #EAF4FB (section backgrounds)
+ * Cloud white #F7FAFD (page background)
+ * Aircraft silver-grey #8C9AAB and #D5DCE4 (borders, secondary text)
+ * Orange #E8863A ONLY for heat and temperature data (hot zones, risk, chart lines)
+ */
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-navy: var(--navy);
+  --color-sky-light: var(--sky-light);
+  --color-sky-pale: var(--sky-pale);
+  --color-silver: var(--silver);
+  --color-heat: var(--heat);
+  --color-heat-foreground: var(--heat-foreground);
+  --color-coolant: var(--primary);
+  --color-safe: var(--safe);
+  --color-safe-foreground: var(--safe-foreground);
+  --color-caution: var(--caution);
+  --color-caution-foreground: var(--caution-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+}
+
+:root {
+  --radius: 0.375rem;
+  --navy: #0B1F3A;
+  --sky: #3E9BE0;
+  --sky-light: #CFE6F7;
+  --sky-pale: #EAF4FB;
+  --cloud: #F7FAFD;
+  --silver: #8C9AAB;
+  --silver-border: #D5DCE4;
+
+  --background: #F7FAFD;
+  --foreground: #0B1F3A;
+  --surface: #EAF4FB;
+  --surface-raised: #CFE6F7;
+  --card: #FFFFFF;
+  --card-foreground: #0B1F3A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1F3A;
+  --primary: #3E9BE0;
+  --primary-foreground: #0B1F3A;
+  --secondary: #EAF4FB;
+  --secondary-foreground: #0B1F3A;
+  --muted: #EAF4FB;
+  /* Accessible slate derived from #0B1F3A and #8C9AAB (>6:1 contrast on #F7FAFD & #EAF4FB) */
+  --muted-foreground: #465B73;
+  --accent: #CFE6F7;
+  --accent-foreground: #0B1F3A;
+
+  /* Orange strictly for heat and temperature data */
+  --heat: #E8863A;
+  --heat-foreground: #FFFFFF;
+  --safe: #1D6F4B;
+  --safe-foreground: #FFFFFF;
+  --caution: #A65814;
+  --caution-foreground: #FFFFFF;
+  --danger: #B8332A;
+  --danger-foreground: #FFFFFF;
+  --destructive: #B8332A;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #D5DCE4;
+  --input: #D5DCE4;
+  --ring: #3E9BE0;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--navy);
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #CFE6F7;
+    color: #0B1F3A;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Deep navy hero band fading cleanly to light sky blue */
+@utility bg-hero-sky {
+  background: linear-gradient(
+    180deg,
+    #0B1F3A 0%,
+    #0B1F3A 64%,
+    #1E4C7A 80%,
+    #CFE6F7 93%,
+    #EAF4FB 100%
+  );
+}
+
+@utility panel {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #216DA6;
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@utility animate-flow {
+  stroke-dasharray: 6 14;
+  animation: flow-dash 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

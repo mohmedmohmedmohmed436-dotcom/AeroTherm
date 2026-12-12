@@ -1,0 +1,6 @@
+{
+  "name": "AeroTherm",
+  "description": "A 3-layer thermal protection system with a 3D vascular cooling layer and predictive cooling control. Results from first-order 2-D simulations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
