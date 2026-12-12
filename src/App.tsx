@@ -53,7 +53,7 @@ function NotFoundPage() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/AeroTherm">
       <RouteEffects />
       <div className="flex min-h-screen flex-col">
         <Navbar />
