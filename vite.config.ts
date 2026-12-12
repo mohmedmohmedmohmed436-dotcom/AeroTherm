@@ -5,6 +5,12 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  export default defineConfig(() => {
+  return {
+    base: '/AeroTherm/',
+    plugins: [
+      react(),
+      tailwindcss(),
   return {
     plugins: [
       react(),
